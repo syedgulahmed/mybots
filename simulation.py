@@ -22,10 +22,7 @@ class SIMULATION:
         for i in range(c.steps):
             
             p.stepSimulation()
-            print(i)
-        #     backLegSensorValues[i] = pyrosim.Get_Touch_Sensor_Value_For_Link("BackLeg")
-        #     frontLegSensorValues[i] = pyrosim.Get_Touch_Sensor_Value_For_Link("FrontLeg")
-    
+            self.robot.Sense(i)
         #     pyrosim.Set_Motor_For_Joint(
         #         bodyIndex = robotId, 
         #         jointName = b"Torso_BackLeg", 
@@ -41,3 +38,6 @@ class SIMULATION:
         #         maxForce = c.maxForce)
     
             time.sleep(c.sleepTime)
+
+    def __del__(self):
+        p.disconnect()
