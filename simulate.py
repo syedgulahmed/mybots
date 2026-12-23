@@ -17,9 +17,26 @@ p.setGravity(0,0,-9.8)
 
 pyrosim.Prepare_To_Simulate(robotId)
 
-backLegSensorValues = numpy.zeros(5000)
-frontLegSensorValues = numpy.zeros(5000)
-for i in range(5000):
+backLegSensorValues = numpy.zeros(1000)
+frontLegSensorValues = numpy.zeros(1000)
+
+frontLegAmplitude = numpy.pi / 4
+frontLegFrequency = 10
+frontLegPhaseOffset = 0
+
+backLegAmplitude = numpy.pi / 4
+backLegFrequency = 10
+backLegPhaseOffset = 0 
+
+x = numpy.linspace(0, 2*numpy.pi, 1000)
+frontLegTargetAngles = frontLegAmplitude * numpy.sin(frontLegFrequency * x + frontLegPhaseOffset)
+backLegTargetAngles = backLegAmplitude * numpy.sin(backLegFrequency * x + backLegPhaseOffset)
+
+numpy.save("data/backLegTargetAngles.npy", backLegTargetAngles)
+numpy.save("data/frontLegTargetAngles.npy", frontLegTargetAngles)
+
+
+for i in range(1000):
     p.stepSimulation()
     backLegSensorValues[i] = pyrosim.Get_Touch_Sensor_Value_For_Link("BackLeg")
     frontLegSensorValues[i] = pyrosim.Get_Touch_Sensor_Value_For_Link("FrontLeg")
@@ -27,17 +44,18 @@ for i in range(5000):
         bodyIndex = robotId, 
         jointName = b"Torso_BackLeg", 
         controlMode = p.POSITION_CONTROL, 
-        targetPosition = random.random() * numpy.pi - numpy.pi/2,
+        targetPosition = backLegTargetAngles[i],
         maxForce = 25)
 
     pyrosim.Set_Motor_For_Joint(
         bodyIndex = robotId, 
         jointName = b"Torso_FrontLeg", 
         controlMode = p.POSITION_CONTROL, 
-        targetPosition = random.random() * numpy.pi - numpy.pi/2,
+        targetPosition = frontLegTargetAngles[i],
         maxForce = 25)
     time.sleep(1/60)
 
 numpy.save("data/backLegSensorValues.npy", backLegSensorValues)
 numpy.save("data/frontLegSensorValues.npy", frontLegSensorValues)
+print("Distance:", p.getBasePositionAndOrientation(robotId)[0][0])
 p.disconnect()
