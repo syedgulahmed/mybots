@@ -20,9 +20,9 @@ pyrosim.Prepare_To_Simulate(robotId)
 backLegSensorValues = numpy.zeros(1000)
 frontLegSensorValues = numpy.zeros(1000)
 
-frontLegAmplitude = numpy.pi / 4
+frontLegAmplitude = numpy.pi / 8
 frontLegFrequency = 10
-frontLegPhaseOffset = 0
+frontLegPhaseOffset = numpy.pi / 2
 
 backLegAmplitude = numpy.pi / 4
 backLegFrequency = 10
