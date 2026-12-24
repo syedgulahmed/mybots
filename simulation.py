@@ -20,6 +20,7 @@ class SIMULATION:
         for i in range(c.steps):
             p.stepSimulation()
             self.robot.Sense(i)
+            self.robot.Think()
             self.robot.Act(i)
             time.sleep(c.sleepTime)
         print("Final position: ", p.getBasePositionAndOrientation(self.robot.robotId)[0][0])
