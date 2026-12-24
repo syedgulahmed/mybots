@@ -22,6 +22,8 @@ class SIMULATION:
             self.robot.Sense(i)
             self.robot.Act(i)
             time.sleep(c.sleepTime)
+        print("Final position: ", p.getBasePositionAndOrientation(self.robot.robotId)[0][0])
 
     def __del__(self):
+        
         p.disconnect()
