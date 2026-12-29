@@ -23,9 +23,12 @@ class SOLUTION:
         self.Create_Body()
         self.Create_Brain()
         os.system("start /B python simulate.py " + directOrGUI + " " + str(self.myID) + " > nul 2>&1")
-        fitnessFileName = "fitness.txt"
+        fitnessFileName = "fitness" + str(self.myID) + ".txt"
+        while not os.path.exists(fitnessFileName):
+            time.sleep(0.01)
         fitnessFile = open(fitnessFileName)
         self.fitness = float(fitnessFile.read())
+        print(self.fitness)
         fitnessFile.close()
 
     def Create_World(self):
