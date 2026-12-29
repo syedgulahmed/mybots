@@ -4,10 +4,10 @@
     <neuron name = "2" type = "sensor" linkName = "FrontLeg" />
     <neuron name = "3" type = "motor"  jointName = "Torso_BackLeg" />
     <neuron name = "4" type = "motor"  jointName = "Torso_FrontLeg" />
-    <synapse sourceNeuronName = "0" targetNeuronName = "3" weight = "0.036807932593604153" />
-    <synapse sourceNeuronName = "0" targetNeuronName = "4" weight = "-0.41762946278156377" />
-    <synapse sourceNeuronName = "1" targetNeuronName = "3" weight = "0.7424317934828175" />
-    <synapse sourceNeuronName = "1" targetNeuronName = "4" weight = "0.9972990362848717" />
-    <synapse sourceNeuronName = "2" targetNeuronName = "3" weight = "0.5537807835796711" />
-    <synapse sourceNeuronName = "2" targetNeuronName = "4" weight = "-0.6868640127628081" />
+    <synapse sourceNeuronName = "0" targetNeuronName = "3" weight = "0.364983861444109" />
+    <synapse sourceNeuronName = "0" targetNeuronName = "4" weight = "0.2776706294442113" />
+    <synapse sourceNeuronName = "1" targetNeuronName = "3" weight = "0.36461407242345745" />
+    <synapse sourceNeuronName = "1" targetNeuronName = "4" weight = "0.9473477420257832" />
+    <synapse sourceNeuronName = "2" targetNeuronName = "3" weight = "0.43737406881895713" />
+    <synapse sourceNeuronName = "2" targetNeuronName = "4" weight = "-0.8367256499089597" />
 </neuralNetwork>
