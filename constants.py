@@ -17,5 +17,8 @@ amplitude = numpy.pi / 4
 frequency = 10
 phaseOffset = 0
 
-numberOfGenerations = 10
-populationSize = 10
+numberOfGenerations = 1
+populationSize = 1
+
+numSensorNeurons = 3
+numMotorNeurons = 2
