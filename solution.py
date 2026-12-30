@@ -19,17 +19,22 @@ class SOLUTION:
         self.myID = nextAvailableID
 
     def Evaluate(self, directOrGUI):
+        pass
+
+    def Start_Simulation(self, directOrGUI):
         self.Create_World()
         self.Create_Body()
         self.Create_Brain()
         os.system("start /B python simulate.py " + directOrGUI + " " + str(self.myID) + " > nul 2>&1")
+
+    def Wait_For_Simulation_To_End(self):
         fitnessFileName = "fitness" + str(self.myID) + ".txt"
         while not os.path.exists(fitnessFileName):
             time.sleep(0.01)
         fitnessFile = open(fitnessFileName)
         self.fitness = float(fitnessFile.read())
-        print(self.fitness)
         fitnessFile.close()
+        os.system("del " + fitnessFileName)
 
     def Create_World(self):
         pyrosim.Start_SDF("world.sdf")
