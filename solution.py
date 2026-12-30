@@ -31,7 +31,16 @@ class SOLUTION:
         fitnessFileName = "fitness" + str(self.myID) + ".txt"
         while not os.path.exists(fitnessFileName):
             time.sleep(0.01)
-        fitnessFile = open(fitnessFileName)
+        
+        for attempt in range(500):
+            try:
+                fitnessFile = open(fitnessFileName)
+                break
+            except PermissionError:
+                time.sleep(0.01)
+        else:
+            raise RuntimeError("Could not open " + fitnessFileName)
+        
         self.fitness = float(fitnessFile.read())
         fitnessFile.close()
         os.system("del " + fitnessFileName)
